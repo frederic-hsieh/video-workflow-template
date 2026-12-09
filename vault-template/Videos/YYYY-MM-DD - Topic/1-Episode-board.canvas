@@ -1,0 +1,139 @@
+{
+ "nodes": [
+  {
+   "id": "gs",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "width": 760,
+   "height": 300,
+   "label": "Sources (one image + one line each)",
+   "color": "4"
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "x": 20,
+   "y": 40,
+   "width": 340,
+   "height": 120,
+   "text": "**$29 mic, 3 dB quieter noise floor** than the built-in\n[open](https://example.com)"
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "x": 390,
+   "y": 40,
+   "width": 340,
+   "height": 120,
+   "text": "**Reviewer: clips above 0 dB** at close range\n[open](https://example.com)"
+  },
+  {
+   "id": "gw",
+   "type": "group",
+   "x": 800,
+   "y": 0,
+   "width": 380,
+   "height": 300,
+   "label": "Showcase (what you show on camera)",
+   "color": "5"
+  },
+  {
+   "id": "w1",
+   "type": "text",
+   "x": 820,
+   "y": 40,
+   "width": 340,
+   "height": 120,
+   "text": "Live test: same sentence, three mics"
+  },
+  {
+   "id": "gi",
+   "type": "group",
+   "x": 1220,
+   "y": 0,
+   "width": 380,
+   "height": 300,
+   "label": "Your ideas",
+   "color": "6"
+  },
+  {
+   "id": "notes",
+   "type": "file",
+   "x": 20,
+   "y": 340,
+   "width": 340,
+   "height": 80,
+   "file": "Videos/YYYY-MM-DD - Topic/1-Research.md"
+  },
+  {
+   "id": "gp",
+   "type": "group",
+   "x": 0,
+   "y": 460,
+   "width": 1600,
+   "height": 220,
+   "label": "Talking points: drag cards under each point",
+   "color": "6"
+  },
+  {
+   "id": "p1",
+   "type": "text",
+   "x": 20,
+   "y": 500,
+   "width": 280,
+   "height": 140,
+   "text": "## Hook\nCan a $29 mic beat my camera's?"
+  },
+  {
+   "id": "p2",
+   "type": "text",
+   "x": 320,
+   "y": 500,
+   "width": 280,
+   "height": 140,
+   "text": "## What it is"
+  },
+  {
+   "id": "p3",
+   "type": "text",
+   "x": 620,
+   "y": 500,
+   "width": 280,
+   "height": 140,
+   "text": "## Live test"
+  },
+  {
+   "id": "p4",
+   "type": "text",
+   "x": 920,
+   "y": 500,
+   "width": 280,
+   "height": 140,
+   "text": "## Verdict"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "p1",
+   "fromSide": "right",
+   "toNode": "p2",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "p2",
+   "fromSide": "right",
+   "toNode": "p3",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "fromNode": "p3",
+   "fromSide": "right",
+   "toNode": "p4",
+   "toSide": "left"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "note": "Caption look. TEMPLATE: the onboarding skill fills fontFamily and the underline colour from my-setup.yaml -> look (fonts.caption, brand_colours.accent); check the font name with listFonts. Background opacity is set per caption in Text > Style (setEmphasis ignores alpha); see SKILL.md.",
+ "fontFamily": "<look.fonts.caption>",
+ "fontSize": 54,
+ "textColor": "#FFFFFFFF",
+ "textAlignment": "center",
+ "textPosition": [
+  0,
+  480
+ ],
+ "animation": "fligGhostedFadeIn",
+ "emphasisStyle": "backgroundPill",
+ "hidesPunctuation": true,
+ "backgroundOpacity": 50,
+ "openingTitle": {
+  "note": "Optional opening title: solid black title box, then accent underlines draw in under the 1-2 topic words, one after the other. Recipe in SKILL.md (Opening title underline).",
+  "fontSize": 30,
+  "emphasisStyle": "backgroundPill",
+  "emphasisColor": "#000000",
+  "boxWidth": 0.96,
+  "y": 0.24,
+  "underline": {
+   "color": "<look.brand_colours.accent>",
+   "heightNorm": 0.006,
+   "cornerRadius": 6,
+   "firstStart": 0.4,
+   "drawSeconds": 0.5,
+   "gapSeconds": 0.1,
+   "easingPreset": 2
+  }
+ }
+}

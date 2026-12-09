@@ -1,0 +1,112 @@
+# FICTIONAL EXAMPLE. "Riverbend Kitchen" is a made-up cooking channel, not a real creator's setup.
+# It shows what a filled-in my-setup.yaml looks like. Copy the shape, not the values.
+
+creator:
+  channel: "Riverbend Kitchen"
+  topics: "weeknight cooking, kitchen tools tested honestly"
+  site: "riverbend.example"
+  bio_line: "I cook dinner for six every night and test the gadgets so you don't have to."
+
+language:
+  spoken: "en"
+  transcribe_code: "en"
+  captions: "en"
+  second_language: ""
+  fillers: ["um", "uh", "you know"]
+  speaking_rate: "165 words/min"
+
+folders:
+  notes: "~/Notes/Videos"
+  episode_folder: "<date> - <topic>"
+  projects: "~/Video Projects"
+  editor_media: "~/Library/Containers/com.burbn.basel.mac/Data/Documents/edits-media"
+  originals: "~/Video Originals"
+  open_questions: "~/Notes/Videos/Open questions.md"
+
+editor:
+  name: "Instagram Edits (Mac)"
+  automation: "metapilot-native"
+  screen_recorder: ""
+
+formats:
+  - name: "Reel"
+    aspect: "9:16"
+    fps: 30
+    export: "1080p, SDR"
+    target_length: "60-90 s"
+  - name: "YouTube long-form"
+    aspect: "16:9"
+    fps: 30
+    export: "4K, SDR"
+    becomes_reels: true
+
+cameras:
+  - name: "overhead camera"
+    model: "Example Cam X1 (fictional)"
+    files: "XC_*.MP4"
+    video: "3840x2160, 29.97 fps, H.264"
+    colour: "SDR Rec.709"
+    lut: ""
+    audio: "external mic"
+    mount: "overhead arm"
+    known_issues: "steam fogs the lens; check sharpness on every clip"
+    grade: ""
+    branch: "camera-preprocess"
+  - name: "phone"
+    model: "any phone"
+    files: "IMG_*.MOV"
+    video: "1080x1920, 60 fps, HEVC"
+    colour: "HLG"
+    lut: ""
+    audio: "on-camera"
+    mount: "handheld"
+    known_issues: "lens switches between 1x and 0.5x"
+    grade: ""
+    branch: "camera-preprocess"
+
+shoot:
+  key_light: "window light from the left, one soft panel from the right"
+  relight_in_post: false
+  face_height_raw: "16-20% of frame height"
+  teleprompter: false
+  one_take_per_line: true
+  gear_list: "~/Notes/Videos/Gear.md"
+
+cut:
+  pause_keep_long_form: 0.08
+  pause_keep_short: 0.05
+  pace_max_speed: 1.10
+  end_tail_seconds: "1-2"
+
+look:
+  face_height: "20% standard, 24% punch-in"
+  eye_line_16x9: "around the top third"
+  face_position_9x16: "full frame"
+  tutorial_layout: "food top, face bottom"
+  min_shot_seconds: 3.0
+  brand_colours: { primary: "#2F5D50", accent: "#E9A23B", background: "#FAF6EE" }
+  fonts: { caption: "Inter-Bold", title: "Inter-Black" }
+  logo: "~/Brand/riverbend-mark.png"
+  caption_style: "skills/edits-app/scripts/style.json"
+  caption_position: "bottom (y 0.75); top only while an object covers the band"
+  safe_top_9x16: 250
+  cards: "Figma exports"
+  explainer_kit: ""
+
+sound:
+  sfx_library: "~/Sounds/sfx"
+  sfx_level_db: -16
+  whoosh_level_db: -22
+  use_editor_library: false
+  music: "creator picks"
+
+voice:
+  ctas: ["recipe on riverbend.example", "comment 'list' for the shopping list"]
+  sign_off: "Go cook something."
+  avoid: ["hack", "game-changer"]
+
+review:
+  checkpoints: ["CP1 after the rough cut", "CP2 after the fine cut"]
+  propose_cp2_only_after: 3
+  you_do: ["music", "safe zone check", "export", "posting"]
+  agent_never: ["post or upload", "delete projects"]

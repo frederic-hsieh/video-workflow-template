@@ -1,0 +1,110 @@
+# my-setup.yaml - every personal choice the skills use, in one place.
+#
+# The skills read this file instead of hard-coding values. Fill it in once (or let your agent interview you and
+# fill it in: see "Tailor it to you" in README.md), then keep it current when your gear or taste changes.
+# A filled-in, fictional example is in examples/my-setup.example.yaml.
+#
+# Values marked "default" are working starting points from experience, not measured optimums. Change them freely.
+
+creator:
+  channel: ""                  # channel or brand name
+  topics: ""                   # what the channel covers, one line
+  site: ""                     # website or link in bio, used in descriptions and CTAs
+  bio_line: ""                 # one-sentence intro, used only when a video needs it
+
+language:
+  spoken: ""                   # language you speak on camera, e.g. "en", "es", "zh-TW"
+  transcribe_code: ""          # language code for the editor's transcription, e.g. "en", "zh"
+  captions: ""                 # caption language, usually the spoken one
+  second_language: ""          # optional: a second title/description language for YouTube
+  fillers: []                  # filler words to cut when unintended, e.g. ["um", "uh", "like"]
+  speaking_rate: ""            # measured from a transcript, e.g. "170 words/min" or "300 characters/min"
+
+folders:
+  notes: ""                    # where text masters live, e.g. "~/Notes/Videos" (a folder in Obsidian works)
+  episode_folder: "<date> - <topic>"    # one folder per episode inside notes
+  projects: ""                 # where video projects (source clips, work files, exports) live
+  editor_media: ""             # Instagram Edits only: a folder inside its sandbox, e.g.
+                               # "~/Library/Containers/com.burbn.basel.mac/Data/Documents/edits-media"
+  originals: ""                # optional: where camera originals go after intake
+  open_questions: ""           # one file for open questions, e.g. "<notes>/Open questions.md"
+
+editor:
+  name: "Instagram Edits (Mac)"   # the skills drive Edits through its MCP server; another editor means
+                                  # rewriting edits-app, rough-cut and fine-cut for it
+  automation: "metapilot-native"  # MCP server name, or "none" (the agent then writes edit lists for you)
+  screen_recorder: ""             # optional, e.g. "Screen Studio"; "" if you don't record your screen
+
+formats:                       # what you publish, first one is the main line
+  - name: "YouTube long-form"
+    aspect: "16:9"
+    fps: 30
+    export: "4K, SDR"
+    becomes_reels: true        # cut into vertical clips after it is out (reels-from-youtube)
+  - name: "Reel"
+    aspect: "9:16"
+    fps: 30
+    export: "1080p, SDR"
+    target_length: "about 2 min" # for scripts written for a normal speaker
+
+cameras:                       # one entry per camera or phone. "branch" is the preprocess skill it uses:
+                               # camera-preprocess (generic) or your own <name>-preprocess made from
+                               # templates/camera-skill/SKILL.md
+  - name: ""                   # e.g. "main camera"
+    model: ""
+    files: ""                  # file name pattern, e.g. "C*.MP4 with *M01.XML sidecar", "IMG_*.MOV"
+    video: ""                  # resolution, fps, codec, e.g. "3840x2160, 29.97 fps, HEVC 10-bit"
+    colour: ""                 # "SDR Rec.709", "HLG", "S-Log3", "D-Log", ...
+    lut: ""                    # LUT to bake log footage to Rec.709 before import, if any
+    audio: ""                  # "external mic" or "on-camera"
+    mount: ""                  # "tripod", "gimbal", "handheld"
+    known_issues: ""           # what its preprocess check should look for, e.g. "focus hunts in low light"
+    grade: ""                  # approved setColorGrade starting point, filled in after fine-cut step 1
+    branch: "camera-preprocess"
+
+shoot:
+  key_light: "in front, slightly above the eyes; the room a little darker"   # default
+  relight_in_post: false       # default: fix light at the shoot, never relight the face in post
+  face_height_raw: "16-20% of frame height"   # default: film a little wide so zoom only crops in
+  teleprompter: true           # do you read from a teleprompter?
+  one_take_per_line: true      # default: each doubled line becomes a manual cut later
+  gear_list: ""                # optional: where your gear notes or pictures live
+
+cut:
+  pause_keep_long_form: 0.07   # default: seconds of pause kept either side of words (0.06-0.08)
+  pause_keep_short: 0.04       # default, for Reels
+  pace_max_speed: 1.12         # default: slow parts sped up to at most this
+  end_tail_seconds: "1-2"      # default: kept after the last word of the video
+
+look:
+  face_height: "22% standard, 25% punch-in, 26% opening hook"   # default framing
+  eye_line_16x9: "around the top third"        # default
+  face_position_9x16: "ask per Reel"           # or e.g. "full frame", "bottom half"
+  tutorial_layout: "content top, face bottom"  # default for screen-heavy parts
+  min_shot_seconds: 3.5                        # default: framing doesn't flip every line
+  brand_colours: { primary: "", accent: "", background: "" }   # hex values
+  fonts: { caption: "", title: "" }
+  logo: ""                                     # path to your logo or mark, for covers
+  caption_style: "skills/edits-app/scripts/style.json"   # filled from your settings when tailoring
+  caption_position: "bottom (y 0.75); top only while an object covers the band"   # default
+  safe_top_9x16: 250           # px of 1920 kept free of text (phone notch and Instagram's top bar)
+  cards: ""                    # your card or animation tool, e.g. "Remotion kit", "Figma exports", "none"
+  explainer_kit: ""            # path to a Remotion explainer kit, or "" to skip explainer scenes
+
+sound:
+  sfx_library: ""              # folder of sound effects, sorted by job (transitions, reveals, ...)
+  sfx_level_db: -16            # default, with loudness-matched files
+  whoosh_level_db: -22         # default
+  use_editor_library: false    # default: don't use the editor's built-in sound library
+  music: "creator picks"       # who picks the music: "creator picks" or "agent proposes"
+
+voice:                         # used by reel-script and youtube-script
+  ctas: []                     # e.g. ["comment 'guide' and I'll send it", "full write-up on <site>"]
+  sign_off: ""                 # your closing line
+  avoid: []                    # words or habits you never use on camera
+
+review:
+  checkpoints: ["CP1 after the rough cut", "CP2 after the fine cut"]   # where you review
+  propose_cp2_only_after: 3    # clean CP1 reviews in a row before the agent proposes CP2-only
+  you_do: ["music", "safe zone check", "export", "posting"]           # what stays with you
+  agent_never: ["post or upload", "delete projects"]

@@ -1,0 +1,74 @@
+{
+ "nodes": [
+  {
+   "id": "g",
+   "type": "group",
+   "x": -20,
+   "y": -80,
+   "width": 1120,
+   "height": 560,
+   "label": "Gear: one card per item, with a photo (drag images in)"
+  },
+  {
+   "id": "cam",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 340,
+   "height": 200,
+   "text": "## Main camera\n**<model>**\nmount: tripod / gimbal\nprofile: SDR / log / HDR\n\u2192 my-setup: cameras",
+   "color": "4"
+  },
+  {
+   "id": "phone",
+   "type": "text",
+   "x": 370,
+   "y": 0,
+   "width": 340,
+   "height": 200,
+   "text": "## Phone\n**<model>**\nlens: 1x\n\u2192 my-setup: cameras",
+   "color": "4"
+  },
+  {
+   "id": "mic",
+   "type": "text",
+   "x": 740,
+   "y": 0,
+   "width": 340,
+   "height": 200,
+   "text": "## Mic\n**<model>**\nrecords to: camera / phone / recorder",
+   "color": "5"
+  },
+  {
+   "id": "light",
+   "type": "text",
+   "x": 0,
+   "y": 230,
+   "width": 340,
+   "height": 200,
+   "text": "## Key light\n**<model>**\nposition: in front, slightly above\n\u2192 my-setup: shoot.key_light",
+   "color": "3"
+  },
+  {
+   "id": "prompter",
+   "type": "text",
+   "x": 370,
+   "y": 230,
+   "width": 340,
+   "height": 200,
+   "text": "## Teleprompter (optional)\n**<model or app>**",
+   "color": "6"
+  },
+  {
+   "id": "rec",
+   "type": "text",
+   "x": 740,
+   "y": 230,
+   "width": 340,
+   "height": 200,
+   "text": "## Screen recorder (optional)\n**<app>**\n\u2192 my-setup: editor.screen_recorder",
+   "color": "1"
+  }
+ ],
+ "edges": []
+}
