@@ -47,7 +47,7 @@ Before the first bulk change, `duplicateProject` and save an element snapshot (`
    - Every non-overlapping visual goes on **one overlay track**; add a second track only where two overlap in time.
    - Start each animation on its own background (a fade from black flashes dark at the cut). No A-roll flash
      between back-to-back explainer scenes. The camera bubble in explainers is optional.
-4. **Captions** as text elements from the transcript lines (`edits-app` → captions).
+4. **Captions** from the review captions `rough-cut` added at Checkpoint 1: fix their text, restyle and position them (`edits-app` → captions). If the cut changed after Checkpoint 1, regenerate them from a fresh transcript first.
    - One line per phrase, a 2-frame gap between lines, all on one lane.
    - Position: `look.caption_position` (default bottom, y 0.75; over an animation y 1300/1920). Move a caption to
      the top only while a held object really covers its band, checked per caption on frames. Style:

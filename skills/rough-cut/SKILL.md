@@ -1,6 +1,6 @@
 ---
 name: rough-cut
-description: Make the rough cut of the creator's talking-head footage on the Instagram Edits timeline - transcribe, keep the best take of each line, drop false starts and unwanted fillers, tighten pauses, keep the end tail, then even the pace, ending at Checkpoint 1. Use after a preprocess skill (camera-preprocess or a camera's own) has the footage on an Edits timeline, or when the creator asks to cut retakes, remove pauses, tighten or pace a video. Not for framing, captions, visuals or sounds (fine-cut) or for driving Edits in general (edits-app).
+description: Make the rough cut of the creator's talking-head footage on the Instagram Edits timeline - transcribe, keep the best take of each line, drop false starts and unwanted fillers, tighten pauses, keep the end tail, then even the pace, ending at Checkpoint 1. Use after a preprocess skill (camera-preprocess or a camera's own) has the footage on an Edits timeline, or when the creator asks to cut retakes, remove pauses, tighten or pace a video. Not for framing, final caption styling, visuals or sounds (fine-cut) or for driving Edits in general (edits-app).
 ---
 
 # Rough cut
@@ -60,6 +60,15 @@ silence removal (transcript timings can stay on the old recording). Checkpoint 1
 new timeline. The cut moved every time, so the first transcript no longer matches; the new one shows what is
 actually said now, and its word times feed the captions later.
 
+**Review captions.** Before the review, put plain captions on the cut from that fresh
+transcript: one text element per transcript line, default style, bottom, on one lane (`edits-app` → captions).
+They make the review readable: a stretch with no caption is a pause or dead air, a line shown twice is a
+double, a caption that starts or ends mid-word is a clipped edge. They are working captions, not the final
+ones. After any further cut, delete and regenerate them from a new transcript rather than patching them by
+hand (a ripple delete can drop a caption that overlaps the cut). `fine-cut` step 4 restyles and fixes them.
+Screen recordings: load the transcript as Screen Studio's preview captions for the review instead (set its
+language to `language.transcribe_code` first; auto-detect can mistake one language for another), and turn them off before the export.
+
 | Check | Pass when |
 | --- | --- |
 | Nothing lost | every line of the script (`2-YouTube-script` or the Reel's script) is still said once |
@@ -69,6 +78,7 @@ actually said now, and its word times feed the captions later.
 | Tight | no pause over about 0.3 s unless kept on purpose |
 | No flash frames | `edits-app/scripts/shortclips.py` finds no main clip under 0.2 s with a jump on both sides |
 | End tail | `cut.end_tail_seconds` after the final word, and only there |
+| Review captions | every line captioned from the new transcript, no caption text wrong for a name or term; uncaptioned gaps match the pauses you meant to keep |
 | Even pace | rate spread narrower than before; no piece above `cut.pace_max_speed` |
 
 Runs by itself at the end of this skill; on FAIL follow the `edit` skill → "Check, fix, check again".
