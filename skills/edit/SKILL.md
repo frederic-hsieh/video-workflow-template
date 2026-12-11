@@ -67,8 +67,9 @@ New creators without a vault copy `vault-template/Videos/` into their notes.
 | CP1 | Checkpoint 1 | Agent (+ creator if in `review.checkpoints`) | `rough-cut` → "Checkpoint 1" |
 | 6 | Fine cut | Agent | `fine-cut` steps 1-6: grade and framing, visuals plan, explainer scenes + cards, captions, sound effects, clean up. Explainer scenes only with an explainer kit (`look.explainer_kit`): `explainer-plan` → (creator approves) → `explainer-build` |
 | CP2 | Checkpoint 2: delivered? | Agent (+ creator) | `fine-cut` → "Checkpoint 2", then tell the creator the editor project name |
-| 7 | Finish | Creator (`review.you_do`) | Music (`sound.music`), safe zone check, export to `export/` |
-| 8 | Package | Agent | Titles, description, chapters and a social post draft: `youtube-script` step 4. Then put the export, cover and caption together in `export/` |
+| 7 | Finish | Creator (`review.you_do`) | Music (`sound.music`; YouTube: `sound.music_youtube` only), safe zone check, export to `export/` |
+| 8 | Package | Agent | Cover (options as rendered images, the creator picks), titles, description, chapters, subtitle files and a social post draft: `youtube-script` steps 4-5. Then put the export, cover, caption and subtitles together in `export/` |
+| 8b | Upload | Creator, agent helps | `youtube-script` → "Upload checklist". The creator publishes |
 | 9 | Long-form → Reels (promo, after the long video is out) | Agent | `reels-from-youtube`. Each Reel goes back through 7 and 8 |
 
 Record the stage reached and the editor project name in `NOTES.md` after every stage.
@@ -128,6 +129,15 @@ Every skill's check runs by itself as that skill's last step; nobody has to ask 
    check wants a piece above `cut.pace_max_speed`, or "nothing lost" needs a take the take rule dropped). Then tell
    the creator: which check, which rule, and the two ways it could go. Don't pick for them.
 3. Write the result (PASS, fixed on round 2, or stopped) in the checkpoint note in `NOTES.md`.
+
+### Every pass on a project starts the same way
+
+1. Read the review notes in the episode folder (a `Cut review.md` or similar) before anything else, even when the
+   creator's message doesn't mention them: creators often write notes there without saying so. List them back,
+   apply them, mark each row's status.
+2. Read the live editor timeline and compare it with your last snapshot (`edits-app/scripts/timeline_audit.py
+   diff`): the creator's edits since your last turn are decisions, not mistakes to undo.
+3. Mark a row done only after looking at that spot (frame, transcript or loudness), not because a script reported ok.
 
 ### Notes check (every checkpoint)
 

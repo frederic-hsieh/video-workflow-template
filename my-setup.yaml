@@ -18,6 +18,7 @@ language:
   captions: ""                 # caption language, usually the spoken one
   second_language: ""          # optional: a second title/description language for YouTube
   fillers: []                  # filler words to cut when unintended, e.g. ["um", "uh", "like"]
+  caption_conversion: ""       # e.g. "OpenCC s2tw" when the transcript comes out in Simplified Chinese
   speaking_rate: ""            # measured from a transcript, e.g. "170 words/min" or "300 characters/min"
 
 folders:
@@ -74,6 +75,7 @@ cut:
   pause_keep_long_form: 0.07   # default: seconds of pause kept either side of words (0.06-0.08)
   pause_keep_short: 0.04       # default, for Reels
   pace_max_speed: 1.12         # default: slow parts sped up to at most this
+  pace_long_form_aroll: false   # default: long-form camera A-roll stays at 1.0x (sped-up talking felt too fast)
   end_tail_seconds: "1-2"      # default: kept after the last word of the video
 
 look:
@@ -87,6 +89,8 @@ look:
   logo: ""                                     # path to your logo or mark, for covers
   caption_style: "skills/edits-app/scripts/style.json"   # filled from your settings when tailoring
   caption_position: "bottom (y 0.75); top only while an object covers the band"   # default
+  caption_size_9x16: "18 pt"   # default
+  caption_size_16x9: "32 pt at y 0.88"   # default: the 9:16 size reads tiny on 16:9
   safe_top_9x16: 250           # px of 1920 kept free of text (phone notch and Instagram's top bar)
   cards: ""                    # your card or animation tool, e.g. "Remotion kit", "Figma exports", "none"
   explainer_kit: ""            # path to a Remotion explainer kit, or "" to skip explainer scenes
@@ -97,11 +101,17 @@ sound:
   whoosh_level_db: -22         # default
   use_editor_library: false    # default: don't use the editor's built-in sound library
   music: "creator picks"       # who picks the music: "creator picks" or "agent proposes"
+  music_youtube: "YouTube Audio Library"   # default: YouTube videos use only music cleared for YouTube
 
 voice:                         # used by reel-script and youtube-script
   ctas: []                     # e.g. ["comment 'guide' and I'll send it", "full write-up on <site>"]
   sign_off: ""                 # your closing line
   avoid: []                    # words or habits you never use on camera
+
+publish:
+  subtitles: []               # subtitle files to make, e.g. ["zh-TW", "en"]; the first is the spoken language
+  chapters: "few for talks, one per step for tutorials"   # default
+  title_ab_test: true          # suggest up to three titles for YouTube\'s A/B test
 
 review:
   checkpoints: ["CP1 after the rough cut", "CP2 after the fine cut"]   # where you review

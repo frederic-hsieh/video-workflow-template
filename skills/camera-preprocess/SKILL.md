@@ -68,6 +68,16 @@ recordings"). Drive it by computer use; look before changing anything.
    recorder re-aims its zooms) rather than cropping in the editor.
 5. Import into the editor; settings as in step 6; continue with `fine-cut`.
 
+**Before the recorder's export: clipped words and split scenes.** Pause tightening and retake cuts in the recorder
+can clip the first or last syllable of a word and leave split scenes (a 0.25 s slice, a dialog flashing for 0.3 s).
+- At every slice edge, check the mic level 30-60 ms on both sides: speech there means a cut word. Transcribe the
+  export around each suspect join (5 s) and compare with the recording's transcript.
+- Compare the picture 0.07 s either side of every join. A short slice (under about 2 s) with a jump on both sides
+  is a split scene: fill the gap (extend the slice) rather than cut tighter.
+- Find a missing word by transcribing small pieces of the mic track (0.5-1 s), not from word timestamps of a
+  general speech model (they can be 0.5 s off).
+- Fix by extending slice edges in the recorder; leave it a little long and trim in the editor.
+
 ## Grade starting point
 
 Each camera's approved grade is its `grade` field in `my-setup.yaml`, empty until the creator approves one in

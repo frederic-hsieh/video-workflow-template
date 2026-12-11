@@ -26,10 +26,11 @@ and write `""` or `none`.
 | 2 | Tools | `editor`, `cameras`, `editor.screen_recorder` | Which cameras and phones do you film with, and how are they mounted? Mic? Do you film log or HDR? Which editor do you finish in (Instagram Edits on Mac, or another)? Does it have automation or MCP? Do you record your screen (Screen Studio, OBS, QuickTime)? |
 | 3 | Where things live | `folders` | Where do you keep notes and scripts: Obsidian, plain folders, Notion? Where should video projects (raw clips, work files, exports) go? |
 | 4 | What you publish | `formats` | YouTube long-form, Shorts, Reels, TikTok? Which comes first? Usual length? 16:9, 9:16, both? Frame rate? Should long videos become Reels afterwards? |
-| 5 | Look | `look`, `shoot` | Where is your key light? Where should your face sit in vertical video? Caption language, font, colour and position? Brand colours, fonts and logo? Cards or animations: which tool, if any? |
-| 6 | Sound | `sound` | Do you have a sound-effects folder? Who picks the music, you or the agent? |
+| 5 | Look | `look`, `shoot` | Where is your key light? Where should your face sit in vertical video? Caption language, font, colour and position? Caption size for vertical and for 16:9 (check one on a frame)? Brand colours, fonts and logo? Cards or animations: which tool, if any? |
+| 6 | Sound | `sound` | Do you have a sound-effects folder? Who picks the music, you or the agent? For YouTube, music only from the YouTube Audio Library (the default), or another library cleared for YouTube? |
 | 7 | Voice | `voice`, `language.fillers` | Your usual calls to action and sign-off? Words you never say? Filler words to cut? |
-| 8 | Review | `review` | How much do you want to review: after the rough cut and the fine cut, or only at the end? What do you always do yourself (music, export, posting)? |
+| 8 | Publishing | `publish` | Which subtitle files do you upload (spoken language, translations)? Chapters: a few, or one per step for tutorials? Want title options for YouTube's A/B test? |
+| 9 | Review | `review` | How much do you want to review: after the rough cut and the fine cut, or only at the end? What do you always do yourself (music, export, posting)? |
 
 For each camera from topic 2, add an entry under `cameras` with its `branch`: `camera-preprocess` (the generic
 skill) unless the camera needs its own steps, in which case offer to make `<name>-preprocess` from

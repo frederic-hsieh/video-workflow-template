@@ -35,7 +35,10 @@ paced, tight cut that passes Checkpoint 1. Drive Edits with the `edits-app` skil
    vertical shorts (default 0.04 s). Working defaults, not a measured optimum.
 8. **Even the pace.** Measure syllables (or words) per second in 8-20 s sentence windows. Take the creator's faster
    reading (80th percentile) as the baseline and speed each slower window by (baseline/rate)^0.6, clamped to
-   1.00-`cut.pace_max_speed` (default 1.12) in 0.02 steps. Split at `quietPoint`, then `setSpeed` each piece. Write the small scripts for this in
+   1.00-`cut.pace_max_speed` (default 1.12) in 0.02 steps. Split at `quietPoint`, then `setSpeed` each piece.
+   **Long-form camera A-roll** stays at 1.0x unless `cut.pace_long_form_aroll` is true: sped-up talking on camera
+   can feel too fast in a long video. **Screen demos** are the opposite: they run slow, so speed the whole demo
+   part evenly, about 1.1x (same cap), with the sound. Write the small scripts for this in
    the project's `work/speed/` (windows, plan, apply, time map). Pace runs last, after every cut, because the
    speeds depend on the final pauses; and before framing, captions and explainers, because those are timed on the
    paced cut.

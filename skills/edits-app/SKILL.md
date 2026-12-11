@@ -34,7 +34,7 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
 | Find cut points | `findPauses`, `quietPoint {seconds, window}` | Land cuts in the quietest 10 ms, never in a word. |
 | Cut | `splitAt {id, times}`, `selectById`, `delete` | One undo step for many splits. Turn ripple on for deletions, then restore the ripple tiers the creator had before (read `rippleState` first). |
 | Ripple | `rippleState`, `setRippleTiers {tier1, tier2}` | tier2 shifts overlays, captions and audio with a main-track deletion. It does **not** rescale anything inside a clip whose speed changes. |
-| Captions | `addText {text, atSeconds, duration}`, then `setTextFont`, `setTextStyle`, `setTextPosition`, `setEmphasis`, `setTextAnimation` | Style in `scripts/style.json`. Text size is about caption size / 3 (54 → 18). |
+| Captions | `addText {text, atSeconds, duration}`, then `setTextFont`, `setTextStyle`, `setTextPosition`, `setEmphasis`, `setTextAnimation` | Style in `scripts/style.json`. Text size is about caption size / 3 (54 → 18). That size suits 9:16; 16:9 needs bigger (`fine-cut` step 4). |
 | Overlays | `addOverlay {path, startSeconds, x, y, scale}`, `moveToLayer {id, toLayer}` | `toLayer` is the index in `tracks`. Images default to 3 s. |
 | Framing and speed | `setTransforms`, `detectSubjects`, `setSpeed` | |
 | Sound | `addMedia {path, audioKind: "soundEffect"}`, `setSound`, `setDucking`, `setFade` | Sound effects from `sound.sfx_library` at `sound.sfx_level_db` (whooshes `sound.whoosh_level_db`). Not Edits' library (`searchSoundEffects` + `addSoundEffect`) unless the creator asks. |
@@ -82,6 +82,20 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
   4. `setKeyframeEasing {seconds:t0, preset:2}` (ease out).
   Check 3 frames (mid-draw, second line drawing, done). Shape colours render a bit lighter than the hex.
 - **State reads** can lag one call after `undo`.
+- **Big selections hang Edits:** hundreds of `selectById {addToSelection:true}` calls pinned it at 100% CPU for 10+
+  minutes. Work per element (select one, act, next), or test a one-step selection (`selectAll`, a time range on
+  the caption track) on a duplicate first.
+- **`addOverlay` makes a new track per item:** `moveToLayer` each onto one track afterwards. `addText` also lands
+  on varying tracks; find the caption lane from the first caption's `trackId`, not by track type ("overlay").
+- **`setSpeed` on main clips does not move overlays or captions:** clear them, change the speeds, then re-place
+  everything from a fresh word map.
+- **`setSound` ignores the whole call when a field has the wrong type:** `reduceNoise`/`enhanceVoice` take 0 or 1,
+  not true/false; with booleans the level silently stays at 0 dB while the call returns ok. Send only
+  `{id, volumeDb}` when that is all you change, and read `getSound` back.
+- **Sounds don't always follow the creator's trims:** after the creator trims or ripples main clips, sound elements
+  placed by a script can stay at their old times. Re-check each sound's beat and re-cue (delete and re-add).
+- **Cuts inside a screen recording** can jump the zoom or scroll (the content moved in the removed seconds): check a
+  frame 0.1 s either side of each join and tell the creator which ones jump.
 - **Deleting a main-track piece with tier1 ripple** also shifts overlays anchored to later main clips (most
   captions, clips, sounds), even with tier2 off, and deletes a caption that overlaps the deleted range by even
   1 frame. After such a delete, read `elements` again before moving anything, or later items get shifted twice.
@@ -98,7 +112,29 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
   In between, trust each tool's `ok` and the element counts.
 - **Restore the creator's settings** after a script changes them: ripple tiers, playhead, selection.
 - **Swap media under an existing edit:** `scripts/swap_media.py <project id> <file> "<name>"`, only for media with
-  the same cut. `replaceElementMedia` resets each clip's source window, which the script corrects.
+  the same cut. `replaceElementMedia` resets each clip's source window, which the script corrects. On some clips
+  only: `replaceElementMedia {id, path}`, then compare source in/out and speed with the clip before and
+  `slipClip`/`setSpeed` back if needed.
+- **Cutting after captions exist:** keep the captions. Cut with tier1 ripple (later captions follow), then delete and
+  re-add only the lines that touched a cut. Never wipe and re-add every caption for a few cuts.
+- **Rebuild the word map right before cutting:** cut times from a word map made before the creator's latest trim
+  land off by that trim. Re-map, then cut; after cutting, transcribe 3 s either side of each join.
+- **Cut points need word times you can trust:** take them from `transcribeClip` on the clip. A general speech
+  model's word times can be 0.6 s off, enough to clip a word.
+- **Changing media or structure under an existing edit** (a swap, a re-export, a remap, a rebuild, any script that
+  touches many clips): position checks are not enough. Every start, end and source-in check can pass while camera
+  clips play the screen recording, a part the creator cut comes back, or one stretch plays 8 dB louder. So, with
+  `scripts/timeline_audit.py`:
+  1. **Start from the live timeline.** `snapshot` right before, and `diff` it against your last snapshot from the
+     previous turn: anything gone that you didn't cut is the creator's edit and stays gone.
+  2. **Pick clips by what they play** (`label`), never by a time window.
+  3. **After the change:** `media` (every run of clips plays the file it should), `diff <snapshot> old=new` (only
+     the cuts and restores you meant), and a frame from the middle of every clip you touched, looked at for what
+     it shows.
+  4. **Loudness:** `loudness` at each checkpoint; every flagged clip gets fixed or a reason.
+  5. **Repairing a clip's media:** after `replaceElementMedia` + `slipClip`, compare the clip's source in/out with
+     the same clip in the last snapshot from before the mistake, to the frame. Words that seem missing are a
+     source-window question first: diff against the creator's last review snapshot before calling it their cut.
 - **The live preview can differ from export** (brightness). Don't claim a preview looks right; ask the creator or
   check an exported frame.
 
@@ -109,3 +145,5 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
 - `scripts/check_cuts.py`: black frames at cuts (report by default; see above). Needs Pillow.
 - `scripts/shortclips.py`: flash frames (main clips under 0.2 s with a jump on both sides).
 - `scripts/swap_media.py`: replace media under an existing edit.
+- `scripts/timeline_audit.py`: `snapshot`, `media`, `diff`, `loudness` for the open project (see Working rules).
+  Set `EDITS_MEDIA` to your `folders.editor_media` path. Needs ffmpeg.
