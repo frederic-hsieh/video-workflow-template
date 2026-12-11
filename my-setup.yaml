@@ -1,7 +1,7 @@
 # my-setup.yaml - every personal choice the skills use, in one place.
 #
 # The skills read this file instead of hard-coding values. Fill it in once (or let your agent interview you and
-# fill it in: see "Tailor it to you" in README.md), then keep it current when your gear or taste changes.
+# fill it in: see "First run" in README.md), then keep it current when your gear or taste changes.
 # A filled-in, fictional example is in examples/my-setup.example.yaml.
 #
 # Values marked "default" are working starting points from experience, not measured optimums. Change them freely.
@@ -19,6 +19,8 @@ language:
   second_language: ""          # optional: a second title/description language for YouTube
   fillers: []                  # filler words to cut when unintended, e.g. ["um", "uh", "like"]
   caption_conversion: ""       # e.g. "OpenCC s2tw" when the transcript comes out in Simplified Chinese
+  term_fixes: {}               # misheard word -> correct spelling, e.g. {"edit's": "Edits", "cloud code": "Claude Code"}
+  caption_rules: ""            # language-specific line-break rules, e.g. for Chinese: "never break inside a Latin word or before a trailing particle"
   speaking_rate: ""            # measured from a transcript, e.g. "170 words/min" or "300 characters/min"
 
 folders:
@@ -29,6 +31,9 @@ folders:
                                # "~/Library/Containers/com.burbn.basel.mac/Data/Documents/edits-media"
   originals: ""                # optional: where camera originals go after intake
   open_questions: ""           # one file for open questions, e.g. "<notes>/Open questions.md"
+  footage_inbox: ""          # where raw footage lands (SD card, Downloads, AirDrop folder)
+  exports: ""                # where finished exports go (default: the project's export/)
+  editor_projects: ""         # where the editor keeps its projects, if they live on disk
 
 editor:
   name: "Instagram Edits (Mac)"   # the skills drive Edits through its MCP server; another editor means
@@ -92,6 +97,7 @@ look:
   caption_size_9x16: "18 pt"   # default
   caption_size_16x9: "32 pt at y 0.88"   # default: the 9:16 size reads tiny on 16:9
   safe_top_9x16: 250           # px of 1920 kept free of text (phone notch and Instagram's top bar)
+  reel_card_band: "y 250-760 of 1920"   # default: where cards sit above the face in a 9:16 Reel made from 16:9
   cards: ""                    # your card or animation tool, e.g. "Remotion kit", "Figma exports", "none"
   explainer_kit: ""            # path to a Remotion explainer kit, or "" to skip explainer scenes
 
@@ -102,16 +108,20 @@ sound:
   use_editor_library: false    # default: don't use the editor's built-in sound library
   music: "creator picks"       # who picks the music: "creator picks" or "agent proposes"
   music_youtube: "YouTube Audio Library"   # default: YouTube videos use only music cleared for YouTube
+  music_library: ""           # folder (or note) of music you use
+  sfx_match_lufs: -16          # default: loudness every sfx file is matched to once, so one level fits all
 
 voice:                         # used by reel-script and youtube-script
   ctas: []                     # e.g. ["comment 'guide' and I'll send it", "full write-up on <site>"]
   sign_off: ""                 # your closing line
+  style_samples: ""            # where past scripts or transcripts live (also pasted into reel-script/references/examples.md)
   avoid: []                    # words or habits you never use on camera
 
 publish:
   subtitles: []               # subtitle files to make, e.g. ["zh-TW", "en"]; the first is the spoken language
   chapters: "few for talks, one per step for tutorials"   # default
-  title_ab_test: true          # suggest up to three titles for YouTube\'s A/B test
+  title_ab_test: true          # suggest up to three titles for YouTube's A/B test
+  social: ["threads"]          # where a post pointing to the video is drafted: threads, x, linkedin, ...
 
 review:
   checkpoints: ["CP1 after the rough cut", "CP2 after the fine cut"]   # where you review

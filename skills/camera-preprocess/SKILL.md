@@ -40,7 +40,7 @@ to make `<name>-preprocess` from `templates/camera-skill/SKILL.md` and set its `
 
    | Where | Setting | Edits call |
    |---|---|---|
-   | Canvas | the format's aspect; frame rate = the clip's (30 for 29.97) | `setCanvas {"aspect":"16:9","frameRate":30}` |
+   | Canvas | the format's aspect and `formats[].fps` (30 covers 29.97 clips); a faster clip (60) is conformed down, never the canvas set above the clip's rate | `setCanvas {"aspect":"16:9","frameRate":30}` |
    | Project colour | SDR unless the creator chose HDR | `setProjectDynamicRange {"range":"SDR"}` |
    | Export | the format's export setting, same aspect and frame rate | `setExportSettings {"resolutionType":"4K","aspectRatio":"sixteenByNine","quality":"High","dynamicRange":"SDR","frameRate":30}` |
    | Sound | Noise reduction off with an external mic. On-camera audio with audible hiss: 30-50 by ear | `setSound {"id":<clip>,"reduceNoise":<n>}` |
@@ -57,7 +57,9 @@ to make `<name>-preprocess` from `templates/camera-skill/SKILL.md` and set its `
 When `editor.screen_recorder` is set and the footage is a screen recording: a recorder that keeps cursor and click
 data (Screen Studio, for example) must do everything that depends on that data before export (zooms, cursor
 smoothing, typing speed-up, camera layout), and the rough cut happens in its own editor (`rough-cut` → "Screen
-recordings"). Drive it by computer use; look before changing anything.
+recordings"). Drive it through its own automation if it has one (Screen Studio 4.2+ ships an MCP server with
+transcript, cut, zoom and export tools), else by computer use; look before changing anything. A recorder without
+click data is just footage: treat it like a camera and cut in the editor.
 
 1. Intake; keep the recorder's project file in `source/`.
 2. In the recorder: trim the dead start and end; one zoom per real action, none on idle clicks, a manual zoom where

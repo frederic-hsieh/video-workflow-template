@@ -28,8 +28,8 @@ Text lives in the episode folder (the `edit` skill → "Folders"), never in a co
    the ending as the creator full-frame.
 2. **Group sentences into scenes** of 2-8 sentences each. One scene builds up; it is not one page per sentence.
 3. **Pick a layout per scene** from the kit's layout list (for example title, chapter, chart, doc, image, list,
-   compare). Neighbouring scenes use different layouts, and the look alternates (for example a light paper scene
-   after every two dark ones). A long episode needs a title card and a chapter card per section.
+   compare). Neighbouring scenes use different layouts, and the look varies as the kit's `STYLE.md` says (for
+   example a theme change between neighbours). A long episode needs a title card and a chapter card per section.
 4. **Name the episode-specific thing** in each scene: a real screenshot, a logo or product image, a topic photo
    behind it. If a scene could belong to any channel, rethink it.
 5. **List the cue words**: the word where each item enters and gets the light. Prefer nouns and numbers the creator

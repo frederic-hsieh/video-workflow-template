@@ -59,7 +59,7 @@ New creators without a vault copy `vault-template/Videos/` into their notes.
 |---|---|---|---|
 | 0 | Setup (once, then grows) | Agent asks, creator answers | `onboarding` |
 | 1 | Research | Agent | `episode-board` |
-| 1b | Shooting guide | Agent | Once the board settles the format: a one-page setup picture for this episode, from "Shooting guide" below and the creator's gear list (`shoot.gear_list`). For vertical video, check `look.face_position_9x16` (ask if it says "ask per Reel"). Pictures, not text alone. Save it in the episode's `assets/` and link it from `5-Plan` |
+| 1b | Shooting guide | Agent | Once the board settles the format: a one-page setup picture for this episode, from "Shooting guide" below and the creator's gear list (`shoot.gear_list`). A top-down drawing (Excalidraw or SVG): camera, key light, mic and teleprompter positions with distances, plus a framing sketch showing face height (`shoot.face_height_raw`) and, for vertical, `look.face_position_9x16` (ask if it says "ask per Reel"); gear photos beside each item if the creator has them. Export PNG to the episode's `assets/setup.png` and link it from `5-Plan` |
 | 2 | Script | Agent, creator edits | Long-form: `youtube-script` (`5-Plan`, then `2-YouTube-script`; `4-Descriptions` after the cut). Standalone short: `reel-script` (`3-Reels-script`) |
 | 3 | Shoot | Creator | With the setup picture from 1b |
 | 4 | Intake and setup | Agent | "Intake" below, then the camera's `branch` skill (`camera-preprocess` or the camera's own). Each ends with its Preprocess check |
@@ -115,8 +115,18 @@ cause goes into the `rough-cut` skill.
 
 ### Versions
 
+- Project names, one pattern, `<format> · <stage> · <key>` (key = `MMDD topic`):
+
+  | Stage | Name | Made by |
+  |---|---|---|
+  | raw | `YT · raw · 1209 Mic Review` | `camera-preprocess` |
+  | cut (working copy) | `YT · cut · <key>` | `camera-preprocess` |
+  | after cut | `YT · cut · <key> (after cut)` | `rough-cut` Checkpoint 1 |
+  | fine cut | `YT · cut · <key> (fine cut)` | `fine-cut` Checkpoint 2 |
+  | final | `YT · final · <key>` | renamed after the creator exports; `reels-from-youtube` starts from it |
+  | Reel | `R<n> · <hook title> · <key>` | `reels-from-youtube` |
 - `duplicateProject` before a risky stage, or when the creator wants to compare. Rename the copy
-  `<part> · old <reason> · <key>` and keep working under the current name.
+  `<format> · old <reason> · <key>` and keep working under the current name.
 - Never delete projects; the creator deletes old copies.
 - Until the project is finished, keep asset variants the creator might reuse.
 
@@ -132,7 +142,7 @@ Every skill's check runs by itself as that skill's last step; nobody has to ask 
 
 ### Every pass on a project starts the same way
 
-1. Read the review notes in the episode folder (a `Cut review.md` or similar) before anything else, even when the
+1. Read the review notes in the episode folder (`7-Review.md`) before anything else, even when the
    creator's message doesn't mention them: creators often write notes there without saying so. List them back,
    apply them, mark each row's status.
 2. Read the live editor timeline and compare it with your last snapshot (`edits-app/scripts/timeline_audit.py

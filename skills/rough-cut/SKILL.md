@@ -17,7 +17,8 @@ paced, tight cut that passes Checkpoint 1. Drive Edits with the `edits-app` skil
 
 1. **Transcribe.** Snapshot `elements` to `work/snapshot-before-cut.json`. Run
    `transcribeClip {id, language:"<language.transcribe_code>", mergeSplitWords:true}` and save it as `work/transcript.json`. Fix names
-   and terms with a term-fix list (misheard word → correct spelling, kept in the project or the creator's notes);
+   and terms with `language.term_fixes` (misheard word → correct spelling; add each new one there, so the next video
+   gets it for free);
    the creator's spoken words are the reference. `lines` are word indexes into `words`, not seconds.
 2. **Pick the takes.** Most creators repeat a line until it's right, so the good take is usually the last one, but
    compare: when an earlier take is clearly better (cleaner, more energy) and complete, keep that one and say why
@@ -35,7 +36,9 @@ paced, tight cut that passes Checkpoint 1. Drive Edits with the `edits-app` skil
    vertical shorts (default 0.04 s). Working defaults, not a measured optimum.
 8. **Even the pace.** Measure syllables (or words) per second in 8-20 s sentence windows. Take the creator's faster
    reading (80th percentile) as the baseline and speed each slower window by (baseline/rate)^0.6, clamped to
-   1.00-`cut.pace_max_speed` (default 1.12) in 0.02 steps. Split at `quietPoint`, then `setSpeed` each piece.
+   1.00-`cut.pace_max_speed` (default 1.12) in 0.02 steps. These are working defaults, tune by ear: the 80th
+   percentile is the creator's own good pace, and the 0.6 power closes only part of the gap, so slow parts get
+   closer to it without sounding sped up. Split at `quietPoint`, then `setSpeed` each piece.
    **Long-form camera A-roll** stays at 1.0x unless `cut.pace_long_form_aroll` is true: sped-up talking on camera
    can feel too fast in a long video. **Screen demos** are the opposite: they run slow, so speed the whole demo
    part evenly, about 1.1x (same cap), with the sound. Write the small scripts for this in
@@ -60,7 +63,8 @@ silence removal (transcript timings can stay on the old recording). Checkpoint 1
 ## Checkpoint 1
 
 `duplicateProject` the result as "… (after cut)" so it can be rolled back. Then run `transcribeClip` once on the
-new timeline. The cut moved every time, so the first transcript no longer matches; the new one shows what is
+new timeline and save it as `work/transcript-after-cut.json` (captions, explainers and Reels all read this file).
+The cut moved every time, so the first transcript no longer matches; the new one shows what is
 actually said now, and its word times feed the captions later.
 
 **Review captions.** Before the review, put plain captions on the cut from that fresh
@@ -69,7 +73,7 @@ They make the review readable: a stretch with no caption is a pause or dead air,
 double, a caption that starts or ends mid-word is a clipped edge. They are working captions, not the final
 ones. After any further cut, delete and regenerate them from a new transcript rather than patching them by
 hand (a ripple delete can drop a caption that overlaps the cut). `fine-cut` step 4 restyles and fixes them.
-Screen recordings: load the transcript as Screen Studio's preview captions for the review instead (set its
+Screen recordings, if the recorder shows its own captions (Screen Studio does): load the transcript as its preview captions for the review instead (set its
 language to `language.transcribe_code` first; auto-detect can mistake one language for another), and turn them off before the export.
 
 | Check | Pass when |

@@ -31,7 +31,7 @@ Write it before the script, so the script follows the beats.
 - Header: format line, length estimate, "facts as of <date>", a link to the script and to `1-Research`.
 - One `###` section per beat, titled with its rough length, each with:
   - **On screen:** what is on screen (chart, screenshot, card, the creator talking). These feed `fine-cut` step 2.
-  - The points, with the numbers and their sources (for prices: exchange, pair, time zone).
+  - The points, with the numbers and their sources (for live figures such as prices: where, which market, what time zone).
   - **Key line:** one quoted line, worded exactly as in the script.
   - **Further reading:** source links; ⭐ the ones to read first, ⚠️ facts to re-check right before filming.
 - A last `### Later topics` for topics left for a later video.
@@ -49,8 +49,9 @@ Write it before the script, so the script follows the beats.
 - One take per line is the goal: a line the creator has to say twice becomes a manual cut later.
 - Every key line in the plan appears word for word in the script.
 
-**Every beat is word for word, screen walkthroughs included.** Talking points for a screen walkthrough sound easy
-but are hard to say well in one take. Keep a short section marker per beat (`<n> | <beat title>`) so the creator
+**With a teleprompter** (`shoot.teleprompter: true`), **every beat is word for word, screen walkthroughs included.**
+Talking points for a screen walkthrough sound easy but are hard to say well in one take. **Without one**, write per
+beat its key line word for word plus 3-5 short talking points, and keep the rest of this section's rules. Keep a short section marker per beat (`<n> | <beat title>`) so the creator
 knows which screen to show, and say in the overview that markers are not spoken. Where the creator's own example is
 needed, take a real one from their edit logs or notes, write it in, and list it for them to confirm. If none
 exists, leave the line out and add the question to `folders.open_questions`. Never invent their experience or
@@ -68,7 +69,8 @@ question, answer it briefly in a few points, mostly in new words, never quote th
 - Chapters: a few for a talk (matching the description's points); one per step for a step-by-step tutorial, where
   viewers jump to the step they need (`publish.chapters`). Time each from the caption where that part starts;
   YouTube needs the first at 0:00 and every chapter at least 10 s long (merge shorter ones).
-- `## Threads` (or another social network): a draft post pointing to the video. The creator posts it.
+- One `## <network>` section per `publish.social` entry (default Threads): a draft post pointing to the video. The
+  creator posts it.
 - `## Instagram R<n>` sections are written by `reels-from-youtube`.
 
 ## 5. Subtitles and cover
@@ -78,8 +80,12 @@ question, answer it briefly in a few points, mostly in new words, never quote th
   caption. For a second language (`publish.subtitles`), translate by phrase group: caption lines are often half a
   sentence, so join a few lines into one translated cue with the first start and the last end, covering every
   caption exactly once.
-- **Cover:** options as rendered images, labelled with letters; the creator picks. For YouTube: 16:9, at least
-  1280x720, under 2 MB (a 2560x1440 PNG is usually 1-1.5 MB). Put the pick in the episode's `assets/`.
+- **Cover:** options as rendered images, labelled with letters; the creator picks. A minimal way that needs no
+  design tool: grab 2-3 strong frames of the creator (`ffmpeg -ss <t> -i <export> -frames:v 1 frame.png`), lay each
+  out in an HTML page at the cover size with a 2-5 word headline in `look.fonts.title` and `look.brand_colours`
+  plus `look.logo`, and screenshot it with Playwright. Big text the face doesn't cover; readable at phone-thumbnail
+  size. For YouTube: 16:9, at least 1280x720, under 2 MB (a 2560x1440 PNG is usually 1-1.5 MB). Put the pick in
+  the episode's `assets/`.
 
 ## Upload checklist (YouTube)
 

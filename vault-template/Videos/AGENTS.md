@@ -25,6 +25,7 @@ without a board has no canvas. The agent creates each file when its stage starts
 | `4-Descriptions.<lang>.md` | `## YouTube`, `## Instagram R1`, `## Instagram R2`, `## Threads` ..., split by `---` |
 | `5-Plan.<lang>.md` | Shoot and edit plan: beats, what is on screen, key lines, sources; the explainer scene plan for long-form |
 | `6-Captions.<lang>.srt` | On-screen captions, also usable as YouTube subtitles |
+| `7-Review.md` | Your review notes at each checkpoint, one row per note (time, what, status). The agent reads it every pass, even when you don't mention it |
 | `assets/` | Screenshots, drawings, the setup picture, covers (`youtube-cover.png`, `reel-r1-cover.png` ...) |
 | `99-Versions/` | Earlier drafts: `<YYYY-MM-DD>-<stem>-v<N>.<ext>`, and the agent's frozen drafts (`-agent-draft`) it learns from |
 

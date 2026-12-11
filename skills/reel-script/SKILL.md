@@ -33,11 +33,12 @@ Every time you hand over a new draft, also save an untouched copy as
 `99-Versions/<YYYY-MM-DD>-<file stem>-agent-draft.md` (add `-v2`, `-v3` for later drafts). The creator edits the
 master directly; this frozen copy is what the learning step compares their final against.
 
-## Length: about 2 minutes for a normal speaker
+## Length: from the Reel format's target
 
-Aim for what an average speaker says in 2 minutes: about **280-300 English words**, or about **450-500 Chinese
-characters** (an average speaker says about 230 characters a minute). A fast speaker will land well under 2
-minutes; that's fine.
+Target = the Reel format's `target_length` (default about 2 minutes) x `language.speaking_rate`. If the rate is
+empty, use an average speaker's (about 140 English words or about 230 Chinese characters a minute; for another
+language, measure it from one of the creator's transcripts) and say which rate you used. A fast speaker will land
+under the target; that's fine.
 
 Report the count at the end of the file. The target is a guide, not a cap. When the material doesn't fit, don't drop
 content on your own: the creator decides what matters. Follow any priorities they give. If they gave none, keep

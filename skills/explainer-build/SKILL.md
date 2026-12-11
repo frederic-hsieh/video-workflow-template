@@ -14,7 +14,8 @@ Optional stage: it needs an explainer kit (`my-setup.yaml` → `look.explainer_k
 - `scripts/render.mjs <resolved.json> <out> stills|video`: renders a keyframe `sheet.png` or one clip per scene;
 - `scripts/web-shot.mjs`: captures a web page and measures the boxes of phrases to highlight.
 
-Ask your agent to build one from these names if you don't have one, or skip explainers and use simple cards. Read
+No kit: skip `explainer-plan` and `explainer-build` and use cards (`fine-cut` step 3). Building a kit is its own
+project; the commands above are the interface it has to meet. Read
 the kit's `README.md` and `STYLE.md` before starting, and run commands from the kit folder. Work files go in
 `<project>/work/explainer/`; nothing in `source/` changes.
 

@@ -70,7 +70,8 @@ failed rounds.
   works if it has automation; onboarding offers to rewrite the editing skills for it.
 - **ffmpeg / ffprobe** and **Python 3** (Pillow for `check_cuts.py`).
 - Optional: **Obsidian** for the episode board and notes (plain folders work too), **Node.js + Playwright** for
-  research board captures, a **screen recorder** that keeps click data (for example Screen Studio), **Remotion** for
+  research board captures and rendered covers or cards (with Google Chrome installed, or run
+  `npx playwright install chromium` and drop `channel: "chrome"` in `capture_pages.mjs`), a **screen recorder** that keeps click data (for example Screen Studio), **Remotion** for
   explainer scenes (the kit itself is not included).
 
 ## Install
@@ -83,8 +84,11 @@ Link each skill into your agent's skills folder (Claude Code: `~/.claude/skills`
 skills find `my-setup.yaml` in the clone:
 
 ```bash
-cd ai-video-workflow && for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
+cd video-workflow-template && for s in skills/*; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ```
+
+Skill names like `edit` and `onboarding` are generic: run `ls ~/.claude/skills` first, and if one already exists,
+rename that folder here before linking (`ln -s` fails on a clash and the loop goes on).
 
 If you use Obsidian, copy `vault-template/Videos/` into your vault (or point onboarding at your existing videos
 folder). Then start a new agent session in the clone so it loads the skills.
@@ -112,13 +116,14 @@ voice (CTAs, sign-off, fillers), and how much you want to review.
 
 Onboarding ends by asking you to point it at these. It records each path in `my-setup.yaml`:
 
-- your notes vault path and an existing video folder, if you have one;
-- 2-4 past scripts or videos as style samples (scripts go into `skills/reel-script/references/examples.md`);
-- a gear list or photos (for the setup picture before each shoot);
-- brand colours, fonts and logo;
-- your music and sound-effect folders;
-- where raw footage lands and where exports should go;
-- where your editor keeps its projects.
+- your notes vault path and an existing video folder, if you have one (`folders.notes`);
+- 2-4 past scripts or videos as style samples (`voice.style_samples`; scripts go into
+  `skills/reel-script/references/examples.md`);
+- a gear list or photos, for the setup picture before each shoot (`shoot.gear_list`);
+- brand colours, fonts and logo (`look`);
+- your music and sound-effect folders (`sound.music_library`, `sound.sfx_library`);
+- where raw footage lands and where exports should go (`folders.footage_inbox`, `folders.exports`);
+- where your editor keeps its projects (`folders.editor_projects`).
 
 ## It builds up over time
 

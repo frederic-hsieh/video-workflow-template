@@ -28,7 +28,8 @@ Board areas, left to right, then bottom:
 - **Showcase:** what the creator will show or explain on camera: screenshots of social posts, articles and product
   demos (each with its source link), drawings to explain (`assets/*.excalidraw`, embedded as file nodes), the live
   test, charts, code, B-roll.
-- **Your ideas:** empty, for the creator. **Sound:** empty; the creator picks music, never choose it.
+- **Your ideas:** empty, for the creator. **Sound:** empty when `sound.music` is "creator picks" (the default; never choose for them); otherwise 2-3
+  candidates from `sound.music_library` (spec `music_label`).
 - **Notes link** to `1-Research.md`.
 - **Talking points:** one short card per beat, in order. Default beats for a tool episode: Hook, What it is, Live
   test, How it works, Hard problems, Verdict.
@@ -43,7 +44,8 @@ Board areas, left to right, then bottom:
    ```sh
    node <skills>/episode-board/scripts/capture_pages.mjs pages.json "<episode folder>/assets"
    ```
-   Needs Playwright (`npm i playwright` in the folder you run it from, or set `PLAYWRIGHT_DIR`). Cookie banners are
+   Needs Playwright (`npm i playwright` in the folder you run it from, or set `PLAYWRIGHT_DIR`) and Google Chrome
+   (or `npx playwright install chromium` and remove `channel: "chrome"` in the script). Cookie banners are
    hidden, never accepted. Never get past a CAPTCHA or bot check: if one appears, skip the page and say which.
 4. **Make it visual.** For each source, crop the meaningful region (headline, diagram, number) with
    `ffmpeg -vf crop=w:h:x:y`. Turn key numbers into a brand-style chart image and code into a code card (HTML
@@ -64,8 +66,8 @@ Board areas, left to right, then bottom:
 
 ## After the board: talking points
 
-Long-form videos are talked through from a list, not read word for word. Once the creator arranges the board, hand
-on to `youtube-script` (`5-Plan` and `2-YouTube-script`). Reels go in `3-Reels-script` via `reel-script`.
+Once the creator arranges the board, hand on to `youtube-script`, which writes a full script or talking points
+depending on `shoot.teleprompter` (`5-Plan` and `2-YouTube-script`). Reels go in `3-Reels-script` via `reel-script`.
 
 ## Rules
 

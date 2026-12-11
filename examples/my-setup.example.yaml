@@ -14,6 +14,8 @@ language:
   second_language: ""
   fillers: ["um", "uh", "you know"]
   caption_conversion: ""       # e.g. "OpenCC s2tw" when the transcript comes out in Simplified Chinese
+  term_fixes: {}               # misheard word -> correct spelling, e.g. {"edit's": "Edits", "cloud code": "Claude Code"}
+  caption_rules: ""            # language-specific line-break rules, e.g. for Chinese: "never break inside a Latin word or before a trailing particle"
   speaking_rate: "165 words/min"
 
 folders:
@@ -23,6 +25,9 @@ folders:
   editor_media: "~/Library/Containers/com.burbn.basel.mac/Data/Documents/edits-media"
   originals: "~/Video Originals"
   open_questions: "~/Notes/Videos/Open questions.md"
+  footage_inbox: "~/Footage/inbox"          # where raw footage lands (SD card, Downloads, AirDrop folder)
+  exports: ""                # where finished exports go (default: the project's export/)
+  editor_projects: ""         # where the editor keeps its projects, if they live on disk
 
 editor:
   name: "Instagram Edits (Mac)"
@@ -94,6 +99,7 @@ look:
   caption_size_9x16: "18 pt"   # default
   caption_size_16x9: "32 pt at y 0.88"   # default: the 9:16 size reads tiny on 16:9
   safe_top_9x16: 250
+  reel_card_band: "y 250-760 of 1920"   # default: where cards sit above the face in a 9:16 Reel made from 16:9
   cards: "Figma exports"
   explainer_kit: ""
 
@@ -104,16 +110,20 @@ sound:
   use_editor_library: false
   music: "creator picks"
   music_youtube: "YouTube Audio Library"   # default: YouTube videos use only music cleared for YouTube
+  music_library: "~/Music/cleared"           # folder (or note) of music you use
+  sfx_match_lufs: -16          # default: loudness every sfx file is matched to once, so one level fits all
 
 voice:
   ctas: ["recipe on riverbend.example", "comment 'list' for the shopping list"]
   sign_off: "Go cook something."
+  style_samples: ""            # where past scripts or transcripts live (also pasted into reel-script/references/examples.md)
   avoid: ["hack", "game-changer"]
 
 publish:
   subtitles: ["en"]           # subtitle files to make, e.g. ["zh-TW", "en"]; the first is the spoken language
   chapters: "few for talks, one per step for tutorials"   # default
-  title_ab_test: true          # suggest up to three titles for YouTube\'s A/B test
+  title_ab_test: true          # suggest up to three titles for YouTube's A/B test
+  social: ["threads"]          # where a post pointing to the video is drafted: threads, x, linkedin, ...
 
 review:
   checkpoints: ["CP1 after the rough cut", "CP2 after the fine cut"]

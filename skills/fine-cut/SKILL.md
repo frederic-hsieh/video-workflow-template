@@ -23,7 +23,8 @@ Before the first bulk change, `duplicateProject` and save an element snapshot (`
    - **Grade** (whole-frame colour on every A-roll clip, `setColorGrade`), before anything is rendered from the
      A-roll. Start from the camera's `grade` in `my-setup.yaml` (empty until the creator approves one; then grade only when a
      `frameSheet` shows a problem). Show a before/after sheet (4 frames, same times), the
-     creator picks, then apply to all clips and check one exported frame (the Edits preview can differ). A grade
+     creator picks, then apply to all clips and check one exported frame (the Edits preview can differ): export a short range, or ask the creator for an
+     export, and compare `ffmpeg -ss <t> -i <export> -frames:v 1` with the `frameSheet` frame at the same time. A grade
      the creator approves for a camera goes into that camera's `grade` field. Anything rendered outside Edits that
      shows the A-roll (explainer camera bubble, covers) must match the grade (fit curves to Edits frames). Never
      relight the face in post; light is fixed at the shoot.
@@ -43,7 +44,11 @@ Before the first bulk change, `duplicateProject` and save an element snapshot (`
    - List them with their cue words in `NOTES.md` before building.
 3. **Build and place the visuals.**
    - Explainer scenes with `explainer-build`; cards rendered by whatever card tool the creator uses (Remotion, a
-     Figma export, HTML screenshots; `look.cards`), in the brand colours and fonts from `look`; both cued from the current transcript's word times.
+     Figma export, HTML screenshots; `look.cards`), in the brand colours and fonts from `look`. **No card tool:**
+     write each card as a small HTML page in the brand look (`look.brand_colours`, `look.fonts`; one accent
+     colour reads best), screenshot it with
+     Playwright to a PNG at the canvas width, and `addOverlay` it; a number or a short quote can also be an Edits
+     `addText` with an `addShape` box behind it. Cards and explainers are both cued from the current transcript's word times.
    - **Back-to-back cards** (one list whose highlight moves item by item, steps that advance) must run with no gap
      and no fade between them: render each to end exactly on the next one's start frame (snap cue times to the
      frame, e.g. 1/30 s), render the follow-on cards without their entry animation and the earlier ones without
@@ -57,23 +62,24 @@ Before the first bulk change, `duplicateProject` and save an element snapshot (`
    - **Size by format:** a caption size that reads well on a 9:16 Reel reads tiny on a 16:9 canvas
      (`look.caption_size_9x16`, `look.caption_size_16x9`; defaults 18 pt and 32 pt at y 0.88). Always check one
      caption on a frame at the delivery size before adding hundreds.
-   - Position: `look.caption_position` (default bottom, y 0.75; over an animation y 1300/1920). Move a caption to
+   - Position: `look.caption_position` (default bottom, y 0.75; over an animation y 0.68). Move a caption to
      the top only while a held object really covers its band, checked per caption on frames. Style:
      `look.caption_style` (`edits-app` `style.json`, filled from the creator's look during onboarding).
    - Over a full-screen card, put the caption in the card's empty bottom band, never across its content. Over a
      screen recording, keep captions low (16:9: y 0.88) so the content stays readable.
    - Style per caption right after `addText` (select that one caption, apply, next). Never build a selection of
      hundreds of captions one `selectById {addToSelection}` at a time: it hung Edits for 10+ minutes.
-   - **Caption text:** convert the script if needed (`language.caption_conversion`; for Traditional Chinese use
-     OpenCC `s2tw`, not `s2twp`, which rewrites words), fix names and terms, drop filler-only lines, never break
-     inside a Latin word or before a trailing particle. Words that fall on a cut can be missing from the
+   - **Caption text:** fix names and terms (`language.term_fixes`), drop filler-only lines, never break inside a
+     word or a name. Language-specific rules from `language.caption_rules` and `language.caption_conversion` (for
+     example, Chinese: OpenCC `s2tw`, not `s2twp`, which rewrites words; no break inside a Latin word or before a
+     trailing particle). Words that fall on a cut can be missing from the
      transcript: read the lines once and add them back.
    - **Lip sync after the creator's trims:** caption starts drift when the creator trims around them. Check each
      caption start against the speech (render the timeline audio, find the speech onset within about ±1 s, or
      transcribe 1 s from the caption start) and move only the ones that are off. Read the neighbours before moving
      one: an automatic match can jump into the next phrase.
-5. **Sound effects** from `sound.sfx_library` (a folder sorted by job: transitions, reveals, money, wrong
-   and twist, on screen, meme sounds).
+5. **Sound effects** from `sound.sfx_library` (a folder sorted by job, listed in the notes' `Audio/Sound effects library.md`: for example transitions,
+   reveals, twist, on-screen clicks).
    - Place each on its visual beat. Never two within 0.12 s; no pop on every item.
    - Levels: when the library's sounds are loudness-matched, one setting fits: `sound.sfx_level_db` (default -16 dB), whooshes `sound.whoosh_level_db` (-22 dB).
    - Meme sounds are for Reels first (copyright claims on YouTube).

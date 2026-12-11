@@ -34,7 +34,7 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
 | Find cut points | `findPauses`, `quietPoint {seconds, window}` | Land cuts in the quietest 10 ms, never in a word. |
 | Cut | `splitAt {id, times}`, `selectById`, `delete` | One undo step for many splits. Turn ripple on for deletions, then restore the ripple tiers the creator had before (read `rippleState` first). |
 | Ripple | `rippleState`, `setRippleTiers {tier1, tier2}` | tier2 shifts overlays, captions and audio with a main-track deletion. It does **not** rescale anything inside a clip whose speed changes. |
-| Captions | `addText {text, atSeconds, duration}`, then `setTextFont`, `setTextStyle`, `setTextPosition`, `setEmphasis`, `setTextAnimation` | Style in `scripts/style.json`. Text size is about caption size / 3 (54 → 18). That size suits 9:16; 16:9 needs bigger (`fine-cut` step 4). |
+| Captions | `addText {text, atSeconds, duration}`, then `setTextFont`, `setTextStyle`, `setTextPosition`, `setEmphasis`, `setTextAnimation` | Style in `scripts/style.json`. Units: `style.json` `fontSize` is 3x the Text panel size (54 = 18 pt; the setup and skills use panel pt). Positions in the skills are normalised y, 0 top to 1 bottom; `style.json` `textPosition` is px from the centre of a 1920-tall canvas ([0, 480] = y 0.75). 18 pt suits 9:16; 16:9 needs bigger (`fine-cut` step 4). |
 | Overlays | `addOverlay {path, startSeconds, x, y, scale}`, `moveToLayer {id, toLayer}` | `toLayer` is the index in `tracks`. Images default to 3 s. |
 | Framing and speed | `setTransforms`, `detectSubjects`, `setSpeed` | |
 | Sound | `addMedia {path, audioKind: "soundEffect"}`, `setSound`, `setDucking`, `setFade` | Sound effects from `sound.sfx_library` at `sound.sfx_level_db` (whooshes `sound.whoosh_level_db`). Not Edits' library (`searchSoundEffects` + `addSoundEffect`) unless the creator asks. |
@@ -70,17 +70,8 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
   `editValueField {match:"100", index:0, text:"50"}` (5th field after size, line height, letter spacing, padding;
   check `valueFields` first). `getElement` does not report it; check on a frame. Valid styles: none, outline,
   invertedOutline, backgroundPill, invertedBackgroundPill (one at a time).
-- **Opening title underline** (an example look: solid black title box, then accent underlines draw in under the
-  1-2 topic words, one after the other). Edits has no such text animation; build each line as a shape:
-  1. Find the word's left edge `L`, width `W` and the y `Y` just under its glyphs on a `captureFrame` at 1080 px
-     (normalised 0-1).
-  2. `addShape {width:W, height:0.006, x:L+W/2, y:Y, color:"<look.brand_colours.accent>", cornerRadius:6, startSeconds, duration}`.
-  3. The shape's PNG is full canvas, so keyframe x/y is the **canvas centre**, not the bar's. To grow from the left
-     end: `setTransformKeyframes` with `{time:t0, x:L+0.005*(0.5-L), y:Y+0.005*(0.5-Y), scale:0.005}` and
-     `{time:t0+0.5, x:0.5, y:0.5, scale:1}` (clip-relative times). First line t0 = 0.4, the next starts 0.1 s after
-     the previous one ends.
-  4. `setKeyframeEasing {seconds:t0, preset:2}` (ease out).
-  Check 3 frames (mid-draw, second line drawing, done). Shape colours render a bit lighter than the hex.
+- **Shapes render as full-canvas PNGs:** keyframe x/y on an `addShape` element is the canvas centre, not the
+  shape's. See "Recipes" for how to animate one.
 - **State reads** can lag one call after `undo`.
 - **Big selections hang Edits:** hundreds of `selectById {addToSelection:true}` calls pinned it at 100% CPU for 10+
   minutes. Work per element (select one, act, next), or test a one-step selection (`selectAll`, a time range on
@@ -89,8 +80,9 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
   on varying tracks; find the caption lane from the first caption's `trackId`, not by track type ("overlay").
 - **`setSpeed` on main clips does not move overlays or captions:** clear them, change the speeds, then re-place
   everything from a fresh word map.
-- **`setSound` ignores the whole call when a field has the wrong type:** `reduceNoise`/`enhanceVoice` take 0 or 1,
-  not true/false; with booleans the level silently stays at 0 dB while the call returns ok. Send only
+- **`setSound` ignores the whole call when a field has the wrong type:** `reduceNoise`/`enhanceVoice` are numbers
+  (strength, as on the Sound panel; 0 = off), not true/false; with booleans the level silently stays at 0 dB while
+  the call returns ok. Send only
   `{id, volumeDb}` when that is all you change, and read `getSound` back.
 - **Sounds don't always follow the creator's trims:** after the creator trims or ripples main clips, sound elements
   placed by a script can stay at their old times. Re-check each sound's beat and re-cue (delete and re-add).
@@ -100,6 +92,20 @@ editor's automation (the `onboarding` skill offers it). New quirks you find go i
   captions, clips, sounds), even with tier2 off, and deletes a caption that overlaps the deleted range by even
   1 frame. After such a delete, read `elements` again before moving anything, or later items get shifted twice.
   Compare against a snapshot afterwards.
+
+## Recipes (optional looks; skip unless the creator wants them)
+
+**Opening title underline** (an example look: solid black title box, then accent underlines draw in under the
+1-2 topic words, one after the other). Edits has no such text animation; build each line as a shape:
+1. Find the word's left edge `L`, width `W` and the y `Y` just under its glyphs on a `captureFrame` at 1080 px
+   (normalised 0-1).
+2. `addShape {width:W, height:0.006, x:L+W/2, y:Y, color:"<look.brand_colours.accent>", cornerRadius:6, startSeconds, duration}`.
+3. The shape's PNG is full canvas, so keyframe x/y is the **canvas centre**, not the bar's. To grow from the left
+   end: `setTransformKeyframes` with `{time:t0, x:L+0.005*(0.5-L), y:Y+0.005*(0.5-Y), scale:0.005}` and
+   `{time:t0+0.5, x:0.5, y:0.5, scale:1}` (clip-relative times). First line t0 = 0.4, the next starts 0.1 s after
+   the previous one ends.
+4. `setKeyframeEasing {seconds:t0, preset:2}` (ease out).
+Check 3 frames (mid-draw, second line drawing, done). Shape colours render a bit lighter than the hex.
 
 ## Working rules
 

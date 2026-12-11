@@ -79,7 +79,7 @@ RX = TX + tw + 2 * PAD + 80
 group("g-ideas", RX, 0, 560, 620, "Your ideas", "3")
 text("ideas", RX + PAD, 80, 300, CAP, "Drop links, photos, thoughts here.")
 group("g-sound", RX, 680, 560, 220, "Sound")
-text("music", RX + PAD, 760, 300, CAP, "Music: you pick.")
+text("music", RX + PAD, 760, 300, CAP, spec.get("music_label", "Music: you pick."))
 notes = spec.get("notes")
 if notes:
     name = os.path.splitext(os.path.basename(notes))[0]
